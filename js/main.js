@@ -50,7 +50,7 @@
   function onScroll(y) {
     nav.classList.toggle('is-solid', y > 40);
     nav.classList.toggle('is-hidden', y > lastY && y > innerHeight * .8 && !menuOpen);
-    chat.classList.toggle('is-on', y > innerHeight * .6);
+    if (chat) chat.classList.toggle('is-on', y > innerHeight * .6);
     lastY = y;
   }
   if (lenis) lenis.on('scroll', e => onScroll(e.scroll)); else addEventListener('scroll', () => onScroll(scrollY), { passive: true });
@@ -176,6 +176,7 @@
 
   /* ---------- Chat ---------- */
   const panel = $('#chatPanel'), log = $('#chatLog');
+  if (!chat || !panel || !log || !$('#chatForm')) return;
   chat.addEventListener('click', () => { panel.hidden = !panel.hidden; chat.querySelector('span').style.display = 'none'; if (!panel.hidden) $('#chatMsg').focus(); });
   $('#chatForm').addEventListener('submit', e => {
     e.preventDefault();
