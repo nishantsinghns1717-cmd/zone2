@@ -64,8 +64,8 @@
     color, metalness: 0.35, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.3
   }, opts || {}));
 
-  /* ---------- Target "O": 3 rings + centre dot (logo proportions) ---------- */
-  // Logo O: outer r≈238, ring bands at ~198/158 and inner ring ~76/35, dot ~35.
+  /* ---------- Target "O": 3 rings (logo proportions) ---------- */
+  // Logo O: outer r≈238, ring bands at ~198/158 and inner ring ~76/35.
   const target = new THREE.Group();
   const ringDefs = [
     { r: 0.835, tube: 0.165, color: BRAND.orange },
@@ -78,8 +78,7 @@
     target.add(m);
     return m;
   });
-  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.075, 32, 32), mat(BRAND.orange));
-  target.add(dot);
+
   scene.add(target);
 
   /* ---------- Ribbon in brand stripe colours ---------- */
@@ -250,7 +249,7 @@
       m.rotation.y = spinIntro * 0.6 + loose * (t * m.userData.spin);
       m.position.z = loose * (i - 1) * 0.35 + pI * (i - 1) * 1.1;
     });
-    dot.position.z = pI * 1.6;
+
     target.rotation.z = (1 - free) * 0 + free * t * 0.08;
 
     // camera push-in during the immersive section
