@@ -199,6 +199,97 @@ body:not(.is-locked) .hero__welcome span{
   100%{opacity:0;visibility:hidden}
 }
 
+
+/* ZONE Signal — light glass interface, independent of the site's animations */
+#zoneSignal{--zs-ink:#253e35;--zs-muted:#61746b;--zs-gold:#bd8540;--zs-blue:#749db5;--zs-line:rgba(43,72,55,.14);--zs-white:#fffcf5;position:fixed;right:24px;bottom:48px;z-index:95;color:var(--zs-ink);font-family:Inter,Arial,sans-serif;font-size:14px;line-height:1.4;text-align:left;isolation:isolate}
+body.is-locked #zoneSignal{display:none!important}
+#zoneSignal [hidden]{display:none!important}
+#zoneSignal *,#zoneSignal *::before,#zoneSignal *::after{box-sizing:border-box}
+#zoneSignal button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;line-height:1.25}
+#zoneSignal button:focus-visible,#zoneSignal input:focus-visible,#zoneSignal a:focus-visible{outline:2px solid #327e91;outline-offset:3px}
+#zoneSignal .zs-sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
+#zoneSignal .zs-launcher{display:flex;align-items:center;gap:11px;position:relative;margin-left:auto;padding:8px 15px 8px 8px;min-height:61px;border-radius:999px;background:linear-gradient(120deg,#203e34,#315447);color:#fffdf5;box-shadow:0 12px 36px #1c3a3955,0 0 0 1px #fff8;transition:transform .25s ease,box-shadow .25s ease}
+#zoneSignal .zs-launcher:hover{transform:translateY(-3px);box-shadow:0 18px 40px #1c3a396b,0 0 0 1px #fff9}
+#zoneSignal .zs-launcher-label{display:flex;flex-direction:column;gap:1px;text-align:left;min-width:76px}
+#zoneSignal .zs-launcher-label b{font-size:13px;font-weight:700;letter-spacing:.01em}
+#zoneSignal .zs-launcher-label small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#d7e8db}
+#zoneSignal .zs-launcher-arrow{color:#dfbc86;font-size:18px;margin-left:3px}
+#zoneSignal .zs-orbit{position:relative;flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 37% 28%,#e4cf9f 0%,#99c5c7 28%,#4b7380 48%,#233d34 74%);box-shadow:inset 0 0 9px #e8f6dd6e,0 0 20px #ccac7044;overflow:hidden;isolation:isolate}
+#zoneSignal .zs-orbit:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 72deg,#fff7c267 95deg,transparent 130deg 230deg,#99dcf47a 260deg,transparent 300deg);animation:zs-orbit 7s linear infinite}
+#zoneSignal .zs-orbit i{position:absolute;width:76%;height:76%;border:1.7px solid #f9e6b3cc;border-radius:50%;box-shadow:0 0 7px #ffe9a064;z-index:1}
+#zoneSignal .zs-orbit i:nth-child(2){width:52%;height:52%;border-color:#fffdf1cc}
+#zoneSignal .zs-orbit i:nth-child(3){width:25%;height:25%;border-color:#d1e6f2;box-shadow:0 0 10px #c4f4ff95}
+#zoneSignal .zs-orbit--launcher{width:43px;height:43px}
+@keyframes zs-orbit{to{transform:rotate(1turn)}}
+#zoneSignal .zs-panel{position:absolute;right:0;bottom:73px;width:min(432px,calc(100vw - 32px));height:min(653px,calc(100dvh - 150px));min-height:310px;display:flex;flex-direction:column;border:1px solid #f7f5ece8;border-radius:26px;overflow:hidden;box-shadow:0 25px 90px #203d3a35,0 6px 22px #26392e20;background:linear-gradient(155deg,#fffdf6eb,#f1f4ecd9 55%,#fff9e9f5);backdrop-filter:blur(26px) saturate(135%);-webkit-backdrop-filter:blur(26px) saturate(135%);animation:zs-panel-in .36s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zs-panel-in{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+#zoneSignal .zs-header{display:flex;align-items:center;gap:11px;flex:none;padding:17px 15px 15px;background:linear-gradient(120deg,#243e35,#345c4e);color:#fffdf6;position:relative;overflow:hidden}
+#zoneSignal .zs-header:after{content:"";position:absolute;height:2px;left:0;right:0;bottom:0;background:linear-gradient(90deg,#c28b4b,#ead9a9 33%,#9ac9d5 66%,#c28b4b);opacity:.9}
+#zoneSignal .zs-identity{flex:1;min-width:0}
+#zoneSignal .zs-identity h2{margin:0 0 3px;font:800 20px/1.05 Archivo,Inter,Arial,sans-serif;letter-spacing:-.02em;color:#fffdf6}
+#zoneSignal .zs-identity h2 em{color:#ead1a1;font-style:normal;font-weight:500}
+#zoneSignal .zs-identity p{font:400 11px/1.3 Inter,Arial,sans-serif;color:#d7e5da;margin:0}
+#zoneSignal .zs-icon-btn{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;font:400 22px/1 Arial,sans-serif;color:inherit;border:1px solid currentColor;background:#ffffff10}
+#zoneSignal .zs-header .zs-icon-btn{border-color:#ffffff36;color:#fffdf7}
+#zoneSignal .zs-icon-btn:hover{background:#ffffff28}
+#zoneSignal .zs-nav{display:flex;padding:10px 15px 5px;gap:6px;flex:none;border-bottom:1px solid var(--zs-line)}
+#zoneSignal .zs-tab{padding:9px 11px 10px;font-size:12px;font-weight:700;color:var(--zs-muted);position:relative}
+#zoneSignal .zs-tab.is-active{color:var(--zs-ink)}
+#zoneSignal .zs-tab.is-active:after{content:"";height:3px;position:absolute;left:9px;right:9px;bottom:-6px;border-radius:3px;background:linear-gradient(90deg,#b67a3c,#528b85)}
+#zoneSignal .zs-tab span{margin-left:3px;padding:2px 5px;border-radius:8px;background:#e6ebdf;font:700 10px/1.1 Inter,Arial,sans-serif}
+#zoneSignal .zs-scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b7c4b7 transparent;padding:17px;flex:1;min-height:0}
+#zoneSignal .zs-kicker{margin:0 0 6px;color:#538376;letter-spacing:.12em;text-transform:uppercase;font:700 10px/1.3 Inter,Arial,sans-serif}
+#zoneSignal .zs-heading{font:850 clamp(22px,4vw,28px)/1.03 Archivo,Inter,Arial,sans-serif;letter-spacing:-.035em;margin:0 0 8px;color:var(--zs-ink)}
+#zoneSignal .zs-intro{font-size:12.5px;color:var(--zs-muted);margin:0 0 16px;line-height:1.5}
+#zoneSignal .zs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#zoneSignal .zs-topic{display:flex;align-items:center;text-align:left;gap:9px;min-height:75px;padding:12px 10px;border:1px solid var(--zs-line);border-radius:15px;background:linear-gradient(135deg,#fffdf8,#edf1e9);box-shadow:0 4px 12px #2b4d3212;transition:transform .2s,border .2s,box-shadow .2s}
+#zoneSignal .zs-topic:hover{transform:translateY(-2px);border-color:#b4a27d;box-shadow:0 8px 18px #2b4d3222}
+#zoneSignal .zs-topic-icon{display:grid;place-items:center;background:linear-gradient(135deg,#e7c98d,#c8ddd6);width:34px;height:34px;flex:none;border-radius:10px;color:#30584d;font-size:21px;font-weight:500}
+#zoneSignal .zs-topic-copy{min-width:0;flex:1}
+#zoneSignal .zs-topic b{display:block;font-size:12.5px;color:var(--zs-ink);font-weight:700}
+#zoneSignal .zs-topic small{display:block;font-size:10px;color:#657b70;margin-top:3px}
+#zoneSignal .zs-back{font-size:12px;color:#4f7569;font-weight:700;margin-bottom:14px;padding:3px 0;text-align:left}
+#zoneSignal .zs-questions{display:grid;gap:8px}
+#zoneSignal .zs-question{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--zs-line);background:#ffffffa0;min-height:46px;font-size:13px;font-weight:550;transition:background .18s,border .18s}
+#zoneSignal .zs-question:hover{background:#f4ead2;border-color:#bfad85}
+#zoneSignal .zs-question span:last-child{color:#678f82;flex:none;font-size:15px}
+#zoneSignal .zs-log{display:flex;flex-direction:column;gap:11px}
+#zoneSignal .zs-row{display:flex;flex-direction:column;gap:4px;animation:zs-message .25s ease-out both}
+@keyframes zs-message{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#zoneSignal .zs-row--me{align-items:flex-end}
+#zoneSignal .zs-row--bot{align-items:flex-start}
+#zoneSignal .zs-speaker{font-size:10px;font-weight:700;color:#648177;padding:0 4px}
+#zoneSignal .zs-bubble{max-width:95%;padding:12px 13px;border-radius:16px;font-size:13px;line-height:1.55;overflow-wrap:anywhere;margin:0}
+#zoneSignal .zs-row--me .zs-bubble{color:#fffdf5;background:#315447;border-bottom-right-radius:4px}
+#zoneSignal .zs-row--bot .zs-bubble{background:linear-gradient(125deg,#fffdf7,#edf3ec);border:1px solid var(--zs-line);border-bottom-left-radius:4px;box-shadow:0 3px 11px #274c3510}
+#zoneSignal .zs-bubble p{margin:0}
+#zoneSignal .zs-bubble a{display:inline-flex;gap:6px;align-items:center;margin-top:10px;padding:7px 10px;border-radius:9px;border:1px solid #bcceb9;text-decoration:none;font-size:12px;font-weight:700;color:#365f50;background:#e6efe3}
+#zoneSignal .zs-typing{display:flex;gap:5px;padding:13px;align-items:center}
+#zoneSignal .zs-typing i{width:6px;height:6px;border-radius:50%;background:#688f84;animation:zs-dot 1s ease-in-out infinite}
+#zoneSignal .zs-typing i:nth-child(2){animation-delay:.14s}
+#zoneSignal .zs-typing i:nth-child(3){animation-delay:.28s}
+@keyframes zs-dot{0%,70%,100%{opacity:.45;transform:translateY(0)}35%{opacity:1;transform:translateY(-4px)}}
+#zoneSignal .zs-bottom{flex:none;border-top:1px solid var(--zs-line);padding:10px 14px 12px;background:#fffef7da}
+#zoneSignal .zs-suggestions{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;overscroll-behavior-x:contain}
+#zoneSignal .zs-suggestions::-webkit-scrollbar{display:none}
+#zoneSignal .zs-chip{white-space:nowrap;flex:none;border:1px solid #d0ded1;border-radius:999px;background:#f0f4eb;color:#3e6757;padding:7px 11px;font-size:11.5px;font-weight:650}
+#zoneSignal .zs-chip:hover{background:#e2ebdf;border-color:#91b3a2}
+#zoneSignal .zs-form{display:flex;gap:8px;align-items:center;border:1px solid #cedbcc;border-radius:14px;background:#fffefa;padding:5px 5px 5px 12px}
+#zoneSignal .zs-form:focus-within{border-color:#789f92;box-shadow:0 0 0 2px #a2c5b33b}
+#zoneSignal .zs-form input{min-width:0;width:100%;flex:1;padding:7px 0;font:400 13px/1.4 Inter,Arial,sans-serif;border:none;background:transparent;outline:none;color:#253e35}
+#zoneSignal .zs-form input:focus-visible{outline:none}
+#zoneSignal .zs-send{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#446d5b,#284d3e);color:#fffdf5;font:700 21px/1 Arial,sans-serif;flex:none}
+#zoneSignal .zs-send:hover{background:#233e35}
+#zoneSignal .zs-footnote{text-align:center;color:#657a6f;font-size:9.5px;margin:9px 0 0;line-height:1.3}
+#zoneSignal .zs-nudge{position:absolute;right:0;bottom:73px;display:flex;gap:10px;align-items:center;width:286px;max-width:calc(100vw - 32px);padding:13px;background:#fffdf6f3;backdrop-filter:blur(12px);border:1px solid #d8dfcf;border-radius:17px;box-shadow:0 12px 34px #223c3028;animation:zs-panel-in .4s both}
+#zoneSignal .zs-nudge-mark{color:#b27d3f;font-size:23px;flex:none}
+#zoneSignal .zs-nudge strong{font-size:12.5px}
+#zoneSignal .zs-nudge p{font-size:11px;color:#61746b;margin:4px 0 0}
+#zoneSignal .zs-nudge .zs-nudge-close{align-self:flex-start;margin-left:auto;width:23px;height:23px;font-size:18px;border-color:transparent;background:transparent;color:#61746b}
+@media(max-width:600px){#zoneSignal{right:12px;bottom:max(16px,env(safe-area-inset-bottom));}#zoneSignal .zs-launcher{min-height:53px;padding:6px 13px 6px 6px}#zoneSignal .zs-orbit--launcher{width:40px;height:40px}#zoneSignal .zs-panel{right:0;bottom:64px;width:calc(100vw - 24px);height:min(655px,calc(100dvh - 92px));border-radius:22px}#zoneSignal .zs-nudge{bottom:64px}#zoneSignal .zs-scroll{padding:14px}#zoneSignal .zs-topic{min-height:68px;padding:10px 8px;gap:7px}#zoneSignal .zs-topic-icon{width:30px;height:30px;font-size:18px}#zoneSignal .zs-topic b{font-size:12px}}
+@media(max-height:480px){#zoneSignal .zs-panel{height:calc(100dvh - 24px);bottom:0;min-height:0}#zoneSignal .zs-header{padding:9px 12px}#zoneSignal .zs-header .zs-orbit{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){#zoneSignal *,#zoneSignal *::before,#zoneSignal *::after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body class="is-locked">
@@ -453,12 +544,42 @@ body:not(.is-locked) .hero__welcome span{
   </div>
 </footer>
 
-<!-- Chat bubble -->
-<button class="chat" id="chat" aria-label="Chat with a budtender"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>1</span></button>
-<div class="chat-panel" id="chatPanel" hidden>
-  <p><b>Budtender</b> · online</p>
-  <div class="chat-log" id="chatLog"><p class="bubble">Hey! Looking for something to relax, focus or sleep? Ask me anything about the drop.</p></div>
-  <form id="chatForm"><input id="chatMsg" placeholder="Type a message…" aria-label="Message" autocomplete="off"><button class="round-btn" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+<!-- ZONE Signal — local, curated website guide -->
+<div id="zoneSignal" class="zs-widget">
+  <aside class="zs-nudge" id="zsNudge" hidden>
+    <div class="zs-nudge-mark" aria-hidden="true">✦</div>
+    <div><strong>Need a little guidance?</strong><p>Explore ZONE's website with Signal.</p></div>
+    <button type="button" class="zs-icon-btn zs-nudge-close" id="zsNudgeClose" aria-label="Dismiss welcome message">×</button>
+  </aside>
+  <section class="zs-panel" id="zsPanel" role="dialog" aria-modal="false" aria-labelledby="zsTitle" hidden>
+    <header class="zs-header">
+      <div class="zs-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="zs-identity"><h2 id="zsTitle">ZONE <em>Signal</em></h2><p>Website guide · instant answers</p></div>
+      <button type="button" class="zs-icon-btn" id="zsReset" title="Start over" aria-label="Start over">↻</button>
+      <button type="button" class="zs-icon-btn" id="zsClose" title="Close assistant" aria-label="Close assistant">×</button>
+    </header>
+    <div class="zs-nav" aria-label="Assistant navigation">
+      <button type="button" id="zsTopics" class="zs-tab is-active" aria-pressed="true">Topics</button>
+      <button type="button" id="zsConversation" class="zs-tab" aria-pressed="false">Conversation <span id="zsCount" hidden>0</span></button>
+    </div>
+    <div class="zs-scroll" id="zsScroll" data-lenis-prevent>
+      <div id="zsView"></div>
+      <div id="zsLog" class="zs-log" role="log" aria-live="polite" aria-label="Conversation history" hidden></div>
+    </div>
+    <div class="zs-bottom">
+      <div id="zsSuggest" class="zs-suggestions" aria-label="Suggested questions" data-lenis-prevent></div>
+      <form class="zs-form" id="zsForm">
+        <label class="zs-sr-only" for="zsInput">Search ZONE questions</label>
+        <input id="zsInput" maxlength="180" type="search" placeholder="Ask about the website…" autocomplete="off">
+        <button class="zs-send" aria-label="Search questions" type="submit">↗</button>
+      </form>
+      <p class="zs-footnote">Website-based answers · 21+ only · Not medical advice</p>
+    </div>
+  </section>
+  <button type="button" id="zsLauncher" class="zs-launcher" aria-controls="zsPanel" aria-expanded="false" aria-label="Open ZONE Signal assistant">
+    <span class="zs-orbit zs-orbit--launcher" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="zs-launcher-label"><b>Ask ZONE</b><small>Signal</small></span><span class="zs-launcher-arrow" aria-hidden="true">↗</span>
+  </button>
 </div>
 
 <!-- Mobile menu -->
@@ -478,5 +599,200 @@ body:not(.is-locked) .hero__welcome span{
 <script src="js/main.js"></script>
 <script src="js/strains.js"></script>
 <script src="js/map.js"></script>
+<script>
+(function () {
+  'use strict';
+  const root = document.getElementById('zoneSignal');
+  if (!root) return;
+  const $ = id => document.getElementById(id);
+  const panel = $('zsPanel'), launcher = $('zsLauncher'), view = $('zsView'), log = $('zsLog'), scroller = $('zsScroll');
+  const input = $('zsInput'), suggestions = $('zsSuggest'), nudge = $('zsNudge');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const topics = [
+    {id:'brand',name:'About ZONE',icon:'◎',description:'Get to know the brand.',items:[
+      ['What is ZONE?','ZONE presents itself as an indoor-grown, small-batch cannabis brand with a lab-tested approach. The website introduces its brand, growing story, packaging and a strain library. The site is intended for adults 21 and older.','About ZONE','#story','brand introduction elevated cannabis company'],
+      ['What is the ZONE logo?','The wordmark uses three concentric rings as the letter O, accompanied by horizontal brand marks. The opening scene animates the rings in three dimensions.','View the opening','#top','logo rings animation target'],
+      ['What is the ZONE Signal assistant?','Signal is a curated website guide. It answers questions from a built-in topic library, with links to the relevant sections of ZONE’s site. It is not a live budtender or a general-purpose AI chatbot.',null,null,'chatbot assistant bot guide signal'],
+      ['Who is this website for?','The website is intended for adults aged 21 or older. Its age confirmation and footer explain that restriction. Please keep cannabis products out of reach of children.',null,null,'age 21 adult age gate'],
+      ['Where can I see the brand story?','The About Us section introduces ZONE and shows its three gold pouches. The animated sections that follow explain the concept behind cultivation and genetics.','About Us','#story','about us story chapter']
+    ]},
+    {id:'strains',name:'Strain library',icon:'◇',description:'Names, categories and carousel controls.',items:[
+      ['How many strains are listed?','The current library contains 12 strains: four labeled Indica, four Sativa and four Hybrid. The labels describe the categories displayed on the website, not individual medical effects.','View the library','#strains','how many strains count twelve 12'],
+      ['Which strains are labeled Indica?','The current library labels Cadillac Rainbows, Glitter Bomb, Governmint Oasis and Triangle Kush as Indica. They are listed here for identification only; this guide does not recommend strains for specific effects.','View the library','#strains','indica names list cadillac rainbows glitter bomb governmint oasis triangle kush'],
+      ['Which strains are labeled Sativa?','The library labels Citral Glue, Devi 11 #1, HiFi 4G #9 and Soleil as Sativa. These are the website’s classifications, not recommendations.','View the library','#strains','sativa names list citral glue devi hifi soleil'],
+      ['Which strains are labeled Hybrid?','The library labels Blockberry, CAP Junky, Purple OG and Super Boof Cherry as Hybrid. These are the website’s classifications, not recommendations.','View the library','#strains','hybrid names list blockberry cap junky purple og super boof cherry'],
+      ['How do I use the strain library?','Choose All, Indica, Sativa or Hybrid to filter the library. The floating carousel moves automatically; use the left and right arrows, drag or swipe, or the pause button to navigate at your own pace.','Explore carousel','#strains','filter arrows drag swipe pause carousel navigation'],
+      ['Can labels tell me exactly how a strain will affect me?','Signal cannot predict individual effects or recommend strains for a particular goal. ZONE’s library shows strain names and categories; it is not a personal suitability or medical assessment.','View categories','#strains','effects experience recommendation type label']
+    ]},
+    {id:'pack',name:'Packaging',icon:'▤',description:'The gold jar and three labels.',items:[
+      ['What packaging is shown on the website?','The homepage shows the gold ZONE jar with a white lid. The brand story shows three matching plain gold pouches, each carrying the ZONE wordmark and a different category label.','See the packaging','#story','packaging products pouch pouches packet jar box'],
+      ['How can I tell the three pouches apart?','They share the same gold artwork and are marked HYBRID, INDICA and SATIVA below the logo. The category wording distinguishes them visually.','See the three pouches','#story','difference packet bag labels identify three'],
+      ['Are these packaging images live inventory?','No. The images illustrate the website’s current presentation. They do not establish which individual items are currently in stock, nor verified product details.','View artwork','#story','inventory stock availability images artwork'],
+      ['Where can I learn about product testing?','The Lab section describes the company’s stated testing approach and the kinds of analyses shown. It also mentions the certificate of analysis on the package.','Lab section','#lab','package testing certificate qr code coa']
+    ]},
+    {id:'grow',name:'Grow & genetics',icon:'◬',description:'The growing story and genetics chapter.',items:[
+      ['How does the website describe cultivation?','The Grow chapter says plants start from seed in the company’s own rooms, with clean water and full-spectrum light. It presents the growing journey through an animated seed-to-harvest sequence.','Explore the Grow chapter','#grow','cultivation grow plant seed indoor water'],
+      ['What does the twelve-week animation show?','The Grow chapter illustrates a twelve-week journey, from seed through the plant’s development, harvest and genetics. It is an animated overview on the website.','Watch the grow chapter','#grow','twelve week 12 animation harvest stages'],
+      ['What is the Genetics chapter about?','The Genetics chapter describes selection and the idea of stable lines and terpene profiles. The three illustrated strain lineages in that chapter are explicitly marked as samples.','Genetics chapter','#grow','genetics lineage examples sample'],
+      ['What do the story badges say?','The story section shows Indoor, Hand-trimmed and Slow cured. The homepage also identifies the site’s brand pillars as Indoor grown, Small batch and Lab tested.','About ZONE','#story','hand trimmed slow cured small batch'],
+      ['Where can I watch the plant animation?','Open the Grow chapter and scroll through its stages. The surrounding graphics respond to the page’s scroll position.','Go to the Grow chapter','#grow','plant animation scroll grow']
+    ]},
+    {id:'lab',name:'Lab & quality',icon:'✳',description:'Testing information and certificates.',items:[
+      ['How does ZONE describe lab testing?','The site says each harvest is tested by a licensed third-party laboratory before it reaches a shelf. This guide reports the website’s stated process, not independently verified test results.','View the Lab section','#lab','lab testing quality third party licensed'],
+      ['Which tests are listed?','The Lab section lists potency, terpene profile, pesticides, heavy metals, microbials and residual solvents. The website does not show numeric results for individual products.','View the tests','#lab','potency terpene profile pesticides heavy metals microbials residual solvents'],
+      ['What is a certificate of analysis on this site?','The site describes a certificate of analysis as the information available by scanning the code on a ZONE package. A certificate is specific to its tested item or batch. Signal does not have access to actual batch certificates.','Read the Lab section','#lab','coa certificate of analysis qr batch code scan'],
+      ['Does Signal have exact THC or potency results?','No. The website’s Lab section describes testing categories, but Signal does not have verified batch-specific potency figures. It cannot rank products by strength.','View the Lab section','#lab','thc percentage strength exact results strongest']
+    ]},
+    {id:'help',name:'Locations & help',icon:'↗',description:'Navigate the site, map and footer.',items:[
+      ['What does the location map show?','The website has an interactive US map and a list of highlighted states. The location section explicitly identifies its states and store counts as sample data, not verified live availability.','View the map','#locations','location map where store state availability where to buy'],
+      ['How do I navigate the website?','Use the navigation menu to jump to Home, Store Locator, Strains, About Us or Contact Us. The footer also links to the Grow and Lab sections.','Go to navigation','#top','navigation menu sections home links'],
+      ['Where is the contact section?','Contact Us leads to the footer. The current footer contains the stay-in-the-loop form and navigation links; this guide does not have a verified phone number or email address to provide.','Open the footer','#footer','contact phone email help support'],
+      ['How do I find the updates section?','The “Stay in the Zone” section is in the website footer. It is presented as a place for drop, restock and event updates. Signal cannot verify whether submissions reach a mailing list.','Updates section','#footer','newsletter email restock updates subscribe'],
+      ['Does Signal send my questions to anyone?','Signal matches questions against the curated FAQ directly in your browser. It does not send your question to an AI service or live representative. Conversation history exists in this open page and can be cleared with Start over.',null,null,'privacy data conversation storage reset']
+    ]}
+  ];
+  const entries = topics.flatMap(topic => topic.items.map((item,i) => ({id:topic.id+'-'+i,topic:topic.id,q:item[0],a:item[1],link:item[2],href:item[3],keys:item[4]})));
+  const byId = new Map(entries.map(e=>[e.id,e]));
+  const defaultIds = ['brand-0','strains-0','lab-0','help-0'];
+  let questionsAsked=0, timers=new Set(), nudgeTimer=null, opened=false, activeTopic=null, mode='topics';
+  const el = (tag,cls,text) => {const x=document.createElement(tag); if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
+  const button=(label,cls,action)=>{const b=el('button',cls,label);b.type='button';b.addEventListener('click',action);return b;};
+  const clear = node => node.replaceChildren();
+  const atBottom=()=>{scroller.scrollTop=scroller.scrollHeight;};
+  function setMode(next){
+    mode=next;view.hidden=next==='conversation';log.hidden=next!=='conversation';
+    for(const [b,active] of [[$('zsTopics'),next!=='conversation'],[$('zsConversation'),next==='conversation']]){
+      b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));
+    }
+    scroller.scrollTop=next==='conversation'?scroller.scrollHeight:0;
+  }
+  function showSuggestions(ids=defaultIds){
+    clear(suggestions);
+    ids.map(id=>byId.get(id)).filter(Boolean).forEach(e=>suggestions.append(button('✦ '+e.q,'zs-chip',()=>ask(e.q,e))));
+  }
+  function greet(){
+    const hour=new Date().getHours();
+    return hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
+  }
+  function renderTopics(){
+    activeTopic=null;clear(view);setMode('topics');
+    view.append(el('p','zs-kicker',greet()),el('h3','zs-heading','Find your signal.'),el('p','zs-intro','Choose a topic, or type a question about the ZONE website.'));
+    const grid=el('div','zs-grid');
+    topics.forEach(topic=>{
+      const b=button('', 'zs-topic',()=>renderQuestions(topic.id));
+      const icon=el('span','zs-topic-icon',topic.icon);icon.setAttribute('aria-hidden','true');
+      const copy=el('span','zs-topic-copy');copy.append(el('b','',topic.name),el('small','',topic.items.length+' questions'));
+      b.append(icon,copy);grid.append(b);
+    });
+    view.append(grid);showSuggestions();
+  }
+  function renderQuestions(topicId){
+    const topic=topics.find(t=>t.id===topicId);if(!topic)return renderTopics();
+    activeTopic=topicId;clear(view);setMode('topics');
+    view.append(button('← All topics','zs-back',renderTopics),el('p','zs-kicker','Choose a question'),el('h3','zs-heading',topic.name),el('p','zs-intro',topic.description));
+    const list=el('div','zs-questions');
+    entries.filter(e=>e.topic===topicId).forEach(e=>{
+      const b=button('', 'zs-question',()=>ask(e.q,e));b.append(el('span','',e.q),el('span','','↗'));list.append(b);
+    });
+    view.append(list);showSuggestions(entries.filter(e=>e.topic===topicId).slice(0,3).map(e=>e.id));
+  }
+  function showConversation(){
+    setMode('conversation');
+    if(!questionsAsked){
+      if(!log.childElementCount){
+        const empty=el('div','');empty.append(el('h3','zs-heading','Ask your first question.'),el('p','zs-intro','Use the topic library or search for a question below.'));log.append(empty);
+      }
+      showSuggestions();
+    } else atBottom();
+  }
+  function normalize(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+  const ignored=new Set('what how where which do does is are the a an of to in it i me my for can you your with about this that zone get'.split(' '));
+  function choose(q){
+    const n=normalize(q);
+    const exact=entries.find(e=>normalize(e.q)===n);if(exact)return exact;
+    const tokens=n.split(' ').filter(w=>w.length>1&&!ignored.has(w));
+    if(!tokens.length)return null;
+    let best=null,highest=0;
+    for(const e of entries){
+      const prompt=normalize(e.q), keys=normalize(e.keys||'');
+      const terms=new Set((prompt+' '+keys).split(' '));
+      let score=tokens.reduce((s,w)=>s+(terms.has(w)?2:0),0);
+      if(tokens.length===1&&keys.split(' ').includes(tokens[0]))score+=2;
+      if(n.length>6&&prompt.includes(n))score+=6;
+      if(score>highest){highest=score;best=e;}
+    }
+    return highest>=Math.min(4,tokens.length*2)?best:null;
+  }
+  function answerForQuestion(q){
+    const n=normalize(q);
+    if(/\b(sleep|insomnia|anxiety|depression|pain|medical|medicine|medication|dose|dosage|high|strongest|relax|relaxing|focus|treat|cure|recommend|best strain|how to consume|how much to take)\b/.test(n)){
+      return {a:'Signal does not provide personal product recommendations, dosing instructions or medical advice. It can help with the strain categories shown in the library and the testing information published on the site.',link:'View the Lab section',href:'#lab',topic:'lab'};
+    }
+    return choose(q)||{a:'I couldn’t find a matching answer in ZONE’s website guide. Browse the topics or try asking a shorter question about the brand, packaging, strain library, grow, lab or site navigation.',topic:'brand'};
+  }
+  function message(who,text){
+    const row=el('div','zs-row '+(who==='me'?'zs-row--me':'zs-row--bot'));
+    const bubble=el('div','zs-bubble');
+    if(who!=='me')row.append(el('div','zs-speaker','ZONE SIGNAL'));
+    bubble.append(el('p','',text));row.append(bubble);log.append(row);return bubble;
+  }
+  function ask(raw,provided){
+    const q=String(raw).trim().slice(0,180);if(!q)return;
+    const entry=provided||answerForQuestion(q);
+    if(!questionsAsked)clear(log);
+    questionsAsked++;$('zsCount').hidden=false;$('zsCount').textContent=String(questionsAsked);
+    input.value='';setMode('conversation');message('me',q);
+    const typing=el('div','zs-row zs-row--bot');typing.append(el('div','zs-speaker','ZONE SIGNAL'));
+    const dots=el('div','zs-bubble zs-typing');dots.setAttribute('aria-label','Preparing answer');
+    for(let i=0;i<3;i++)dots.append(el('i'));typing.append(dots);log.append(typing);atBottom();
+    const timer=setTimeout(()=>{
+      timers.delete(timer);if(!typing.isConnected)return;
+      const bubble=el('div','zs-bubble');bubble.append(el('p','',entry.a));
+      if(entry.link&&entry.href){
+        const a=el('a','',entry.link+' ↗');a.href=entry.href;
+        a.addEventListener('click',()=>close(false));bubble.append(a);
+      }
+      dots.replaceWith(bubble);if(mode==='conversation')atBottom();
+    },reduced?0:400);timers.add(timer);
+    const related=entries.filter(e=>e.topic===entry.topic&&e.id!==entry.id).slice(0,3).map(e=>e.id);
+    showSuggestions(related.length?related:defaultIds);
+  }
+  function reset(){
+    timers.forEach(t=>clearTimeout(t));timers.clear();questionsAsked=0;clear(log);
+    $('zsCount').textContent='0';$('zsCount').hidden=true;input.value='';renderTopics();
+  }
+  function hideNudge(){
+    nudge.hidden=true;if(nudgeTimer)clearTimeout(nudgeTimer);
+    try{sessionStorage.setItem('zone-signal-nudge','1');}catch(e){}
+  }
+  function open(){
+    if(!panel.hidden)return;opened=true;hideNudge();panel.hidden=false;
+    launcher.setAttribute('aria-expanded','true');launcher.setAttribute('aria-label','Close ZONE Signal assistant');
+    if(!view.childElementCount&&!questionsAsked)renderTopics();
+    $('zsClose').focus({preventScroll:true});
+  }
+  function close(focus=true){
+    panel.hidden=true;launcher.setAttribute('aria-expanded','false');launcher.setAttribute('aria-label','Open ZONE Signal assistant');
+    if(focus)launcher.focus({preventScroll:true});
+  }
+  function scheduleNudge(){
+    let dismissed=false;try{dismissed=sessionStorage.getItem('zone-signal-nudge')==='1';}catch(e){}
+    if(dismissed||opened||nudgeTimer)return;
+    nudgeTimer=setTimeout(()=>{if(!opened&&panel.hidden&&!document.body.classList.contains('is-locked'))nudge.hidden=false;},5500);
+  }
+  launcher.addEventListener('click',()=>panel.hidden?open():close());
+  $('zsClose').addEventListener('click',()=>close());
+  $('zsReset').addEventListener('click',reset);
+  $('zsTopics').addEventListener('click',renderTopics);
+  $('zsConversation').addEventListener('click',showConversation);
+  $('zsNudgeClose').addEventListener('click',hideNudge);
+  $('zsForm').addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();close();}});
+  window.addEventListener('zone:enter',scheduleNudge,{once:true});
+  if(!document.body.classList.contains('is-locked'))scheduleNudge();
+  renderTopics();
+})();
+
+</script>
 </body>
 </html>
