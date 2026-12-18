@@ -153,6 +153,52 @@ body::before{
   .nav{background:rgba(252,250,242,.86)}
 }
 
+
+/* Hero welcome: a brief word-by-word entrance above the existing logo. */
+.hero__welcome{
+  position:absolute;left:50%;bottom:calc(100% + clamp(10px,1.6vw,24px));
+  width:max-content;max-width:100%;display:flex;align-items:center;justify-content:center;
+  gap:.36em;white-space:nowrap;pointer-events:none;opacity:0;
+  font-family:var(--f-display);font-size:clamp(17px,2.45vw,37px);
+  line-height:1.1;font-weight:700;letter-spacing:.19em;text-transform:uppercase;
+  color:#293d34;text-shadow:0 2px 18px rgba(255,253,244,.9);
+  transform:translate(-50%,0)
+}
+.hero__welcome span{display:inline-block}
+body:not(.is-locked) .hero__welcome{
+  animation:zoneWelcomeWindow 4.8s .25s both
+}
+body:not(.is-locked) .hero__welcome span{
+  animation:zoneWelcomeWord .82s cubic-bezier(.2,.75,.2,1) both;
+  animation-delay:calc(.38s + var(--welcome-order)*.20s)
+}
+@keyframes zoneWelcomeWindow{
+  0%{opacity:0;transform:translate(-50%,12px);visibility:visible}
+  13%,76%{opacity:1;transform:translate(-50%,0);visibility:visible}
+  100%{opacity:0;transform:translate(-50%,-12px);visibility:hidden}
+}
+@keyframes zoneWelcomeWord{
+  0%{opacity:0;transform:translateY(12px);filter:blur(5px)}
+  100%{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+/* Leave the original marquee's continuous track animation and timing intact. */
+.marquee{padding:18px 0}
+.marquee__track{gap:24px}
+.marquee span{font-size:clamp(24px,3.8vw,60px)}
+.marquee i{font-size:clamp(16px,2.2vw,26px)}
+@media(max-width:600px){
+  .hero__welcome{font-size:clamp(15px,4.1vw,22px);letter-spacing:.13em;bottom:calc(100% + 12px)}
+  .marquee{padding:15px 0}.marquee__track{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.is-locked) .hero__welcome{animation:zoneWelcomeStatic 4.8s linear both}
+  body:not(.is-locked) .hero__welcome span{animation:none}
+}
+@keyframes zoneWelcomeStatic{
+  0%,80%{opacity:1;visibility:visible}
+  100%{opacity:0;visibility:hidden}
+}
+
 </style>
 </head>
 <body class="is-locked">
@@ -223,7 +269,7 @@ body::before{
   <section class="hero" id="hero">
     <div class="hero__label reveal-up">Elevated cannabis<br><b>Reimagined</b></div>
 
-    <h2 class="hero__word"><svg class="hero__logo" viewBox="385 1255 2230 488" role="img" aria-label="ZONE"><g class="hw hw-l"><use href="#zl-l"/></g><g class="hw hw-z"><use href="#zl-z"/></g><g class="hw hw-o"><use href="#zl-o"/></g><g class="hw hw-n"><use href="#zl-n"/></g><g class="hw hw-e"><use href="#zl-e"/></g><g class="hw hw-r"><use href="#zl-r"/></g></svg></h2>
+    <h2 class="hero__word"><span class="hero__welcome" aria-label="Welcome to the"><span style="--welcome-order:0">Welcome</span><span style="--welcome-order:1">to</span><span style="--welcome-order:2">the</span></span><svg class="hero__logo" viewBox="385 1255 2230 488" role="img" aria-label="ZONE"><g class="hw hw-l"><use href="#zl-l"/></g><g class="hw hw-z"><use href="#zl-z"/></g><g class="hw hw-o"><use href="#zl-o"/></g><g class="hw hw-n"><use href="#zl-n"/></g><g class="hw hw-e"><use href="#zl-e"/></g><g class="hw hw-r"><use href="#zl-r"/></g></svg></h2>
 
     <a href="#strains" class="pill hero__pill reveal-up magnetic">Explore collection <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 
@@ -259,7 +305,6 @@ body::before{
           <span class="line"><span>Authentic</span></span>
           <span class="line"><em>cultivated / Strains</em></span>
         </h2>
-        <p class="story__copy">Every ZONE drop is grown under our own lights, hand-trimmed and slow-cured for 21 days. No shortcuts, no filler — just clean flower, true terpenes and a feeling worth tuning into.</p>
         <div class="story__cta">
           <a href="#locations" class="btn btn--outline magnetic">Shop now</a>
           <a href="#strains" class="round-btn" aria-label="See our strains"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -282,7 +327,7 @@ body::before{
       <div class="rail" aria-hidden="true"><span class="plus">+</span><i><b id="railFill"></b></i><span class="plus">+</span></div>
       <p class="immerse__cap c1">Light. <em>Air.</em> Water.</p>
       <p class="immerse__cap c2">Grown slow.<br><em>Felt</em> deep.</p>
-      <p class="immerse__cap c3">Welcome to the <em>Zone.</em></p>
+      <p class="immerse__cap c3" aria-hidden="true" hidden></p>
     </div>
   </section>
 
