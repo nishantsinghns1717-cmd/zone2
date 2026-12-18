@@ -13,18 +13,18 @@
 
   const mobile = matchMedia('(max-width: 900px)').matches;
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false }); }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
   catch (e) { return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.setClearColor(0x0e0f10, 1);
+  renderer.setClearColor(0xf6f3e8, 0);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0e0f10, 0.045);
+  scene.fog = new THREE.FogExp2(0xe9eee1, 0.045);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 120);
 
-  scene.add(new THREE.HemisphereLight(0xfff0dc, 0x1a1208, 0.45));
+  scene.add(new THREE.HemisphereLight(0xfff4de, 0x9b9678, 0.72));
   const sun = new THREE.DirectionalLight(0xffe2b8, 1.5); sun.position.set(4, 9, 5); scene.add(sun);
   const warm = new THREE.PointLight(0xf26a21, 1.6, 18); warm.position.set(-3, 2, 3); scene.add(warm);
   const cool = new THREE.PointLight(0x5b8ff0, 1.2, 18); cool.position.set(3, 4, -3); scene.add(cool);
@@ -71,14 +71,14 @@
     sp.setZ(i, Math.max(0, 0.35 - d * 0.11) + Math.sin(x * 7.3 + y * 3.1) * Math.cos(y * 5.7 - x * 2.3) * 0.025);
   }
   soilGeo.computeVertexNormals();
-  const soil = new THREE.Mesh(soilGeo, new THREE.MeshStandardMaterial({ color: 0x1c130d, roughness: 1 }));
+  const soil = new THREE.Mesh(soilGeo, new THREE.MeshStandardMaterial({ color: 0x67543e, roughness: 1 }));
   soil.rotation.x = -Math.PI / 2; plantWorld.add(soil);
   // soil crumbs
   (function () {
     const n = 700, pos = [];
     for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * 3; pos.push(Math.cos(a) * r, Math.max(0, .36 - r * .11) + Math.random() * .03, Math.sin(a) * r); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    plantWorld.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x3a2a1c, size: .05 })));
+    plantWorld.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x8a795b, size: .05 })));
   })();
 
   // seed
@@ -194,7 +194,7 @@
   (function () {
     const turns = 6, perTurn = 26, len = 14, R = 1.15;
     const sMat = (c, e) => new THREE.MeshStandardMaterial({ color: c, emissive: e, emissiveIntensity: 1.1, roughness: .3 });
-    const a = sMat(0xf26a21, 0xb84a10), b = sMat(0x5b8ff0, 0x2e6bd8), r = new THREE.MeshStandardMaterial({ color: 0xf2e9d8, emissive: 0x6b6252, emissiveIntensity: .6 });
+    const a = sMat(0xf26a21, 0xb84a10), b = sMat(0x5b8ff0, 0x2e6bd8), r = new THREE.MeshStandardMaterial({ color: 0x78947a, emissive: 0x425e41, emissiveIntensity: .6 });
     const sg = new THREE.SphereGeometry(.12, 16, 12);
     const glowPts = [];
     for (let i = 0; i < turns * perTurn; i++) {
@@ -215,7 +215,7 @@
     const dust = [];
     for (let i = 0; i < 400; i++) dust.push((Math.random() - .5) * 16, (Math.random() - .5) * 16, (Math.random() - .5) * 10 - 3);
     const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.Float32BufferAttribute(dust, 3));
-    dnaWorld.add(new THREE.Points(dg, new THREE.PointsMaterial({ size: .08, map: SOFT, color: 0xf2e9d8, transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending })));
+    dnaWorld.add(new THREE.Points(dg, new THREE.PointsMaterial({ size: .08, map: SOFT, color: 0x6b8e71, transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending })));
   })();
 
   // three r128 treats hex colours as linear: convert so colours render true
@@ -227,7 +227,7 @@
     const c = o.geometry && o.geometry.attributes.color;
     if (c) { const tmp = new THREE.Color(); for (let i = 0; i < c.count; i++) { tmp.setRGB(c.getX(i), c.getY(i), c.getZ(i)).convertSRGBToLinear(); c.setXYZ(i, tmp.r, tmp.g, tmp.b); } }
   });
-  renderer.setClearColor(new THREE.Color(0x0e0f10).convertSRGBToLinear(), 1);
+  renderer.setClearColor(0xf6f3e8, 0);
   scene.fog.color.convertSRGBToLinear();
 
   /* ---------- DOM bits ---------- */
