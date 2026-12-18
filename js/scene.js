@@ -32,7 +32,7 @@
     c.width = 1024; c.height = 512;
     const g = c.getContext('2d');
     const bg = g.createLinearGradient(0, 0, 0, 512);
-    bg.addColorStop(0, '#2a2c31'); bg.addColorStop(.5, '#15161a'); bg.addColorStop(1, '#0b0b0d');
+    bg.addColorStop(0, '#f8eddb'); bg.addColorStop(.5, '#d7e2d6'); bg.addColorStop(1, '#93a590');
     g.fillStyle = bg; g.fillRect(0, 0, 1024, 512);
     // soft boxes
     const box = (x, y, w, h, col, a) => {
@@ -55,8 +55,8 @@
   }
   scene.environment = makeEnv();
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.25));
-  const key = new THREE.DirectionalLight(0xfff1e0, 1.6); key.position.set(4, 6, 8); scene.add(key);
+  scene.add(new THREE.AmbientLight(0xfff7e7, 0.42));
+  const key = new THREE.DirectionalLight(0xffefd3, 1.65); key.position.set(4, 6, 8); scene.add(key);
   const rim = new THREE.PointLight(BRAND.orange, 2.2, 30); rim.position.set(-6, -2, 4); scene.add(rim);
   const rim2 = new THREE.PointLight(BRAND.blue, 2.4, 30); rim2.position.set(6, 3, -2); scene.add(rim2);
 
